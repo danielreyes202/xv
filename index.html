@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Invitación de XV años — [Nombre de la quinceañera]</title>
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fff7f4;
+      --accent:#c78b6a; /* dorado suave */
+      --rose:#f6d0d7; /* rosa claro */
+      --text:#4b3a36;
+      --muted:#8b7b78;
+      --card:#fff;
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 8px 24px rgba(75,58,54,0.10);
+      --radius:18px;
+    }
+
+    /* Reset simple */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color:var(--text);
+      background: radial-gradient(circle at 10% 10%, #fff0f0 0%, transparent 18%), linear-gradient(180deg,#fff 0%, var(--bg) 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:24px auto;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:start;
+    }
+
+    /* Tarjeta principal */
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.9), var(--card));
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:44px;
+      position:relative;
+      overflow:visible;
+    }
+
+    /* Ribbon/ornamento superior */
+    .ribbon{
+      position:absolute;
+      top:-18px;
+      left:36px;
+      background:linear-gradient(90deg,var(--accent), #d9a07e);
+      color:white;
+      padding:10px 18px;
+      border-radius:12px;
+      font-weight:700;
+      letter-spacing:1px;
+      box-shadow:0 6px 18px rgba(199,139,106,0.2);
+    }
+
+    .hero{
+      display:flex;
+      gap:28px;
+      align-items:center;
+    }
+
+    .portrait{
+      width:200px;
+      height:260px;
+      border-radius:14px;
+      background-image: url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=2a3b7c1de3d3e8f1b2b1f5a2f8d6c5f1');
+      background-size:cover;
+      background-position:center;
+      box-shadow:0 10px 30px rgba(0,0,0,0.12);
+      flex-shrink:0;
+      border:6px solid rgba(255,255,255,0.8);
+    }
+
+    .info{
+      flex:1;
+    }
+
+    .title{
+      font-family: 'Great Vibes', cursive;
+      font-size:48px;
+      margin:0 0 6px 0;
+      color:#6b3f3a;
+    }
+
+    .subtitle{
+      margin:0 0 12px 0;
+      color:var(--muted);
+      font-size:14px;
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+
+    .lead{
+      font-size:18px;
+      line-height:1.45;
+      margin-bottom:18px;
+    }
+
+    .details{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .chip{
+      background:linear-gradient(180deg, rgba(246,208,215,0.7), rgba(255,255,255,0.7));
+      padding:10px 14px;
+      border-radius:12px;
+      font-weight:600;
+      box-shadow:0 6px 18px rgba(0,0,0,0.04);
+      min-width:110px;
+      text-align:center;
+    }
+
+    /* Sección de programa y mapa */
+    .section{
+      margin-top:26px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+    }
+
+    .program, .mapa{
+      background:var(--glass);
+      border-radius:12px;
+      padding:14px;
+      backdrop-filter: blur(6px) saturate(120%);
+      box-shadow:0 8px 24px rgba(75,58,54,0.06);
+    }
+
+    .program h3, .mapa h3{
+      margin:0 0 8px 0;
+      font-size:16px;
+      color:#5a3d3a;
+    }
+
+    .program ul{padding-left:18px;margin:6px 0}
+    .program li{margin:8px 0;color:var(--muted)}
+
+    /* Columna derecha - RSVP y Dress code */
+    .side-card{
+      position:sticky;
+      top:32px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    .rsvp{
+      background: linear-gradient(180deg, #fff, rgba(246,208,215,0.18));
+      border-radius:16px;
+      padding:18px;
+      box-shadow:var(--shadow);
+    }
+
+    .rsvp h4{margin:0 0 6px 0}
+    .rsvp p{margin:0 0 10px 0;color:var(--muted)}
+
+    .rsvp form{display:grid;gap:8px}
+    .rsvp input[type=text], .rsvp input[type=email], .rsvp select{padding:10px;border-radius:10px;border:1px solid rgba(75,58,54,0.08);outline:none}
+
+    .btn{
+      display:inline-block;
+      padding:12px 18px;
+      border-radius:12px;
+      border:0;
+      cursor:pointer;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:1px;
+      background:linear-gradient(90deg,var(--accent), #d9a07e);
+      color:white;
+      box-shadow:0 8px 20px rgba(199,139,106,0.2);
+    }
+
+    .dress{
+      background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,240,241,0.8));
+      border-radius:12px;padding:16px; text-align:center;
+    }
+
+    .dress p{margin:8px 0;color:var(--muted)}
+
+    /* Footer con detalles y compartir */
+    .footer{
+      margin-top:18px;
+      display:flex;justify-content:space-between;align-items:center;gap:16px;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .social{display:flex;gap:10px}
+    .social a{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:10px;background:rgba(0,0,0,0.04);text-decoration:none;color:var(--text);font-weight:700}
+
+    /* Modal de confirmación (JS) */
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.45);padding:20px;opacity:0;pointer-events:none;transition:all .25s ease}
+    .modal.open{opacity:1;pointer-events:auto}
+    .modal-card{background:var(--card);padding:20px;border-radius:14px;max-width:560px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,0.28)}
+    .modal-card h3{margin:0 0 10px 0;font-family:'Great Vibes',cursive;font-size:34px}
+
+    /* Small screens */
+    @media (max-width:980px){
+      .container{grid-template-columns:1fr; padding:12px}
+      .hero{flex-direction:column;align-items:flex-start}
+      .portrait{width:160px;height:210px}
+      .section{grid-template-columns:1fr}
+      .side-card{position:static}
+    }
+
+    @media (max-width:420px){
+      .title{font-size:36px}
+      .portrait{width:140px;height:190px}
+    }
+
+    /* Print-friendly */
+    @media print{
+      body{background:white}
+      .side-card, .ribbon, .social{display:none}
+      .card{box-shadow:none}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <main class="card">
+      <div class="ribbon">Te invitamos</div>
+
+      <div class="hero">
+        <div class="portrait" aria-hidden="true"></div>
+        <div class="info">
+          <h1 class="title">[Nombre Completo]</h1>
+          <div class="subtitle">XV Años</div>
+          <p class="lead">Con gran alegría invitamos a familiares y amigos a acompañarnos en la celebración de los XV años de <strong>[Nombre]</strong>. Será una noche llena de emociones, música y recuerdos inolvidables.</p>
+
+          <div class="details">
+            <div class="chip">
+              <div style="font-size:12px; color:var(--muted)">Fecha</div>
+              <div style="font-size:15px">Sábado, 10 de Enero de 2026</div>
+            </div>
+            <div class="chip">
+              <div style="font-size:12px; color:var(--muted)">Hora</div>
+              <div style="font-size:15px">18:00 hrs — Ceremonia 19:30 hrs — Baile</div>
+            </div>
+            <div class="chip">
+              <div style="font-size:12px; color:var(--muted)">Lugar</div>
+              <div style="font-size:15px">Salón Los Encinos, Calle Ejemplo 123, Puebla</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="program">
+          <h3>Programa</h3>
+          <ul>
+            <li><strong>18:00</strong> — Recepción de invitados</li>
+            <li><strong>19:00</strong> — Brindis y presentación</li>
+            <li><strong>19:30</strong> — Vals y baile sorpresa</li>
+            <li><strong>20:30</strong> — Cena</li>
+            <li><strong>22:00</strong> — Fiesta y Dj</li>
+          </ul>
+
+          <h3 style="margin-top:12px">Notas importantes</h3>
+          <p style="margin:6px 0; color:var(--muted);">Se agradece confirmar asistencia. Estacionamiento disponible en la parte posterior. Favor de respetar el dress code.</p>
+        </div>
+
+        <div class="mapa">
+          <h3>Cómo llegar</h3>
+          <p style="margin:6px 0;color:var(--muted)">Puedes escanear el código QR o hacer clic en el mapa para abrir la ubicación en tu aplicación de mapas favorita.</p>
+          <!-- Mapa, placeholder -->
+          <a href="#" onclick="alert('Abrir mapa en app (reemplaza enlace)')" style="display:block;border-radius:10px;overflow:hidden;border:1px solid rgba(0,0,0,0.06);">
+            <img src="https://images.unsplash.com/photo-1505765056988-4a4b2ef8c6d4?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=9b6b3f6b7ec3c8e8f715e6e2a4d1f2c6" alt="Mapa" style="width:100%;display:block" />
+          </a>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div>
+          <strong>Contacto:</strong> (222) 123 4567 — familia@example.com
+        </div>
+        <div class="social">
+          <a href="#" title="Compartir">FB</a>
+          <a href="#" title="Compartir">IG</a>
+          <a href="#" title="Compartir">WA</a>
+        </div>
+      </div>
+    </main>
+
+    <aside class="side-card">
+      <div class="rsvp">
+        <h4>Confirmar asistencia</h4>
+        <p>Por favor confirma tu asistencia antes del 1 de Enero de 2026.</p>
+        <form id="rsvpForm">
+          <input type="text" id="nombre" placeholder="Tu nombre completo" required />
+          <input type="email" id="email" placeholder="Correo electrónico" required />
+          <select id="asiste">
+            <option value="si">Sí, asistiré</option>
+            <option value="no">No podré asistir</option>
+            <option value="talvez">Tal vez</option>
+          </select>
+          <button class="btn" type="submit">Enviar RSVP</button>
+        </form>
+      </div>
+
+      <div class="dress">
+        <h4 style="margin:0">Dress code</h4>
+        <p style="margin:6px 0;">Etiqueta: Semi-formal / coctel. Invitados: tonos neutros, sugerimos detalles en rosa pastel o dorado.</p>
+        <div style="font-size:12px;color:var(--muted)">Quinceañera: Vestido largo en tonos pastel</div>
+      </div>
+
+      <div style="background:linear-gradient(180deg,#fff,#fff7f4);padding:12px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.04);">
+        <h4 style="margin:0 0 6px 0">Regalos</h4>
+        <p style="margin:0;color:var(--muted)">Si deseas obsequiar algo, puedes traerlo el día del evento o contactarnos para envíos.</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal de agradecimiento -->
+  <div id="modal" class="modal" role="dialog" aria-hidden="true">
+    <div class="modal-card">
+      <h3>¡Gracias por confirmar!</h3>
+      <p id="modalText" style="color:var(--muted)">Pronto te estaremos contactando con más información.</p>
+      <div style="text-align:right;margin-top:8px"><button class="btn" onclick="closeModal()">Cerrar</button></div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('rsvpForm');
+    const modal = document.getElementById('modal');
+    const modalText = document.getElementById('modalText');
+
+    form.addEventListener('submit',(e)=>{
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const asiste = document.getElementById('asiste').value;
+
+      // Simular envío (reemplaza con llamada real a API si la tienes)
+      modalText.textContent = `Gracias ${nombre || 'invitado(a)'} — tu respuesta: ${asiste === 'si' ? 'Asistirá' : asiste === 'no' ? 'No asistirá' : 'Tal vez'}.`;
+      modal.classList.add('open');
+    });
+
+    function closeModal(){
+      modal.classList.remove('open');
+    }
+
+    // Accesibilidad: cerrar modal con Escape
+    document.addEventListener('keydown',(e)=>{ if(e.key === 'Escape') closeModal();});
+
+    // Pequeña animación de entrada
+    window.addEventListener('load',()=>{
+      document.querySelectorAll('.card, .rsvp, .dress').forEach((el,i)=>{
+        el.style.transform = 'translateY(8px)';
+        el.style.opacity = '0';
+        setTimeout(()=>{ el.style.transition = 'all .5s cubic-bezier(.2,.9,.3,1)'; el.style.transform = 'none'; el.style.opacity = '1'; }, 120 * i);
+      });
+    });
+  </script>
+</body>
+</html>
